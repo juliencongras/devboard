@@ -54,3 +54,20 @@ Les tests du front sont :
      ✓ émet "toggle" quand on coche la case 9ms
      ✓ émet "remove" quand on clique sur supprimer 6ms
 Il s'agit de tests unitaires, vu qu'il s'agit de tests isolés qui ne testent que TaskItem.
+
+Q11. Citez deux avantages de la pull request par rapport à un push direct sur main, même pour un développeur seul.
+Cela permet d'éviter de faire des erreurs dans le main et de les faire plutôt sur une branche à part avant de merger avec main.
+Cela nous permet aussi de lancer des tests quand on fait une pull request pour vérifier qu'il n'y aura pas de souci entre le contenu de la branche main et de l'autre branche.
+
+Q12. Pourquoi le workflow commence-t-il par actions/checkout ?
+Car la vm de github est vide et ne contient pas nos fichiers. Elle doit donc les récupérer.
+
+Q13. Quand le lint a échoué, l'étape « Tests » s'est-elle exécutée ? Pourquoi ?
+L'étape "Tests" ne s'est pas exécutée.
+Dans un job (dans ce cas, api), les steps se lancent l'un après l'autre. Si un échoue, les suivants ne se lancent pas.
+
+Q14. Décrivez, en 4 étapes, votre démarche face à un pipeline rouge.
+1. Aller voir le log de l'échec dans la pipeline.
+2. Repérer les erreurs et où elles se trouvent dans le code.
+3. Corriger les erreurs.
+4. Relancer la pipeline avec le code corrigé.
