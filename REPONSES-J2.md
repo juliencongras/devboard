@@ -44,3 +44,47 @@ J'ai simplement lu les logs d'erreurs.
 
 Q12. La panne 3 ne casse aucun test, et pourtant le pipeline est rouge. Pourquoi est-ce une bonne chose ?
 Cela veut dire que nos tests peuvent détecter des erreurs même si le code est techniquement bon et ne casse rien.
+
+#
+Modification à faire
+Votre prédiction
+Ce qui s'est passé
+2
+Dans api/src/app.js, remplacer res.status(201) par res.status(200)
+Le job api sera rouge. A l’étape lint. Une erreur de status.
+Le job api est rouge. A l’étape Tests et couverture.
+AssertionError: expected 200 to be 201 // Object.is equality
+3
+Dans api/tests/tasks.test.js, supprimer les tests « refuse une tâche sans titre » et « renvoie 404 pour une tâche inconnue »
+Tout les jobs seront verts avec aucune erreurs.
+Le job api est rouge. A l’étape Tests et couverture.
+Error: Process completed with exit code 1.
+4
+Dans ci.yml, décaler une ligne run: de deux espaces vers la gauche
+Soit le workflow ne commence pas vu qu’il y a une erreur au niveau de la composition. Soit e2e vu que c’est là que j’ai décaler le run. Si c’est ce dernier, je ne pense pas que le job va se lancer.
+Le workflow ne commence pas.
+Invalid workflow file: .github/workflows/ci.yml#L96
+You have an error in your yaml syntax on line 96
+
+5
+Ajouter "dayjs": "^1.11.0" dans les dependencies de api/package.json, sans lancer npm install
+Le job api sera rouge. Erreur à installer les dépendances.
+Message d’erreur au niveau d’une dépendance non trouvée.
+Le job api est rouge.
+Erreur à installer les dépendances.
+Error: Process completed with exit code 1.
+7
+Dans front/nginx.conf, remplacer api:3000 par api:3001
+Le job front sera rouge. Erreur à Lint.
+Message d’érreur au niveau des port.
+Le job e2e est rouge.
+Erreur à lancer cypress.
+AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Tâche E2E 1796741840115' within the selector: '[data-cy="task"]' but never did.
+8
+Dans docker-compose.yml, remplacer 127.0.0.1 par localhost dans le healthcheck de l'API
+Le job front sera rouge.
+Erreur à Lint.
+Message d’érreur au niveau de l’adresse.
+Le job e2e est rouge.
+Erreur à lancer la stack complète.
+Error: Process completed with exit code 1.
