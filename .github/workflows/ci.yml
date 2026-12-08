@@ -91,7 +91,7 @@ jobs:
  
       - name: Afficher les logs des conteneurs
         if: failure()                     # seulement en cas d'échec, pour comprendre
-    run: docker compose logs
+        run: docker compose logs
  
       - name: Publier les captures d'écran
         if: failure()
