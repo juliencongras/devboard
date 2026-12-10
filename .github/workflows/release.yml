@@ -95,8 +95,8 @@ jobs:
  
       - name: Vérifier que la bonne version répond
         run: |
-          curl -fsS http://localhost:8080/api/health
-          curl -fsS http://localhost:8080/api/health | grep -q "sha-${GITHUB_SHA::7}"
+          curl -fsS http://localhost:8099/api/health
+          curl -fsS http://localhost:8099/api/health | grep -q "sha-${GITHUB_SHA::7}"
  
       - name: Faire le ménage dans les vieilles images
         if: always()
