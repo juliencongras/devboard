@@ -17,7 +17,7 @@ services:
   front:
     image: ghcr.io/${REPO}-front:${IMAGE_TAG}
     ports:
-      - "8080:80"
+      - "8099:80"
     depends_on:
       api:
         condition: service_healthy
